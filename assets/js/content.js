@@ -12,6 +12,15 @@ window.SITE = {
       "experiential workshops",
       "assessments that show real change"
     ],
+    heroWords: ["finish.", "remember.", "apply.", "enjoy."],
+    lanyard: {
+      portrait: "assets/img/portrait-badge.png",
+      role: "Learning Experience Designer",
+      org: "Alvigor · Singapore",
+      idCode: "LXD · 2026",
+      backLabel: "Core focus",
+      backLines: ["Needs Analysis,", "AI-Accelerated Design", "& Experiential Learning"]
+    },
     location: "Palopo, Indonesia",
     email: "ummulkhairlxd@gmail.com",
     linkedin: "https://www.linkedin.com/in/ummulkhairs",

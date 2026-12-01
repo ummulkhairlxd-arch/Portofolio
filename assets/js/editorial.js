@@ -50,7 +50,8 @@
   };
   const LEVEL = { Native: 100, Professional: 82, Advanced: 70, Beginner: 22 };
 
-  const headline = `I design learning people <em>actually finish.</em>`;
+  const words = (P.heroWords && P.heroWords.length) ? P.heroWords : ["finish.", "remember.", "apply.", "enjoy."];
+  const headline = `I design learning experiences people actually <span class="tw-wrap"><em class="tw-word" id="tw-word">${esc(words[0])}</em><span class="tw-caret" aria-hidden="true"></span></span>`;
   const big = [["95%", "learner completion", "Pintarnya"], ["90%", "learner satisfaction", "Alvigor"], ["4.8/5", "session rating", "Bitlabs"], ["40%", "faster production with AI", "Pintarnya"]];
 
   app.innerHTML = `
@@ -63,10 +64,15 @@
   <main id="main">
     <section class="e-hero dark" id="top">
       <div class="in">
-        <p class="kick">Learning Experience Designer · ${esc(P.location)}</p>
-        <h1>${headline}</h1>
-        <p class="sub">Training programs, eLearning and AI-powered courses, from needs analysis to evaluation. Currently designing experiential programs at Alvigor, Singapore.</p>
-        <div class="ctas"><a class="e-btn accent" href="#work">See the work ${ICON.arrow}</a><a class="e-btn ghost" href="mailto:${P.email}">${ICON.mail}<span>Email me</span></a></div>
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <p class="kick">Learning Experience Designer · ${esc(P.location)}</p>
+            <h1>${headline}</h1>
+            <p class="sub">Training programs, eLearning and AI-powered courses, from needs analysis to evaluation. Currently designing experiential programs at Alvigor, Singapore.</p>
+            <div class="ctas"><a class="e-btn accent" href="#work">See the work ${ICON.arrow}</a><a class="e-btn ghost" href="mailto:${P.email}">${ICON.mail}<span>Email me</span></a></div>
+          </div>
+          <div class="hero-lanyard" id="hero-lanyard"></div>
+        </div>
         <dl class="big">${big.map(([n, l, w]) => `<div><dt>${n}</dt><dd>${l}<small>${w}</small></dd></div>`).join("")}</dl>
       </div>
     </section>
@@ -199,4 +205,25 @@
   const lang = document.querySelector(".tk-lang");
   if (lang && "IntersectionObserver" in window) new IntersectionObserver((es, o) => es.forEach((e) => { if (e.isIntersecting) { lang.classList.add("on"); o.disconnect(); } }), { threshold: .4 }).observe(lang);
   else lang?.classList.add("on");
+
+  /* typewriter effect on hero highlight word */
+  const twEl = document.getElementById("tw-word");
+  if (twEl && words.length > 1 && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    let wi = 0, ci = words[0].length, deleting = true;
+    const stepTw = () => {
+      const cur = words[wi];
+      if (deleting) {
+        ci--;
+        twEl.textContent = cur.slice(0, Math.max(0, ci));
+        if (ci <= 0) { deleting = false; wi = (wi + 1) % words.length; setTimeout(stepTw, 280); }
+        else setTimeout(stepTw, 55);
+      } else {
+        ci++;
+        twEl.textContent = cur.slice(0, ci);
+        if (ci >= cur.length) { deleting = true; setTimeout(stepTw, 2100); }
+        else setTimeout(stepTw, 92);
+      }
+    };
+    setTimeout(stepTw, 2100);
+  }
 })();

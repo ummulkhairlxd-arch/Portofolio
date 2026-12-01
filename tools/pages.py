@@ -5,7 +5,7 @@ Bump ASSET_VERSION after changing CSS or JS so returning visitors get the new fi
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-ASSET_VERSION = "16"
+ASSET_VERSION = "24"
 NAME = "Ummul Khair"
 EMAIL = "ummulkhairlxd@gmail.com"
 
@@ -18,13 +18,14 @@ for fname, stem, fonts in [
     ("course.html", "course", "family=Inter:wght@400;500;600;700"),
     ("game.html", "game", "family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700"),
 ]:
+    fx_script = "lanyard.js" if stem == "editorial" else "pathfx.js"
     PAGES[fname] = {
         "title": f"{NAME} | Learning Experience Designer",
         "desc": DESC,
         "body": f'<div id="app" class="{stem}"></div>',
         "fonts": fonts,
         "css": ["tokens.css", f"{stem}.css"],
-        "js": ["content.js", "kit.js", f"{stem}.js", "pathfx.js", "switcher.js"],
+        "js": ["content.js", "kit.js", f"{stem}.js", fx_script, "switcher.js"],
         "modal": False,
     }
 

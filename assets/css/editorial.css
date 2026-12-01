@@ -162,16 +162,42 @@ blockquote{margin-top:1rem;font-size:clamp(1.6rem,3vw,2.3rem);line-height:1.2;co
 [data-reveal].in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}[data-reveal]{opacity:1;transform:none}}
 
-/* hero with the Learning path animation: on wide screens it sits beside the intro text instead of on its own row */
-.e-hero{padding-top:clamp(3rem,6vw,4.5rem)}
-.e-hero .big{margin-top:2.6rem}
-@media (min-width:1080px){
-  .e-hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);column-gap:3rem;align-items:start;grid-template-rows:auto auto auto 1fr auto}
-  .e-hero .in > *{grid-column:1 / -1}
-  .e-hero .in > .sub,.e-hero .in > .ctas{grid-column:1}
-  .e-hero .in > .lp-ed{grid-column:2;grid-row:3 / span 2;margin:1.6rem 0 0;align-self:stretch;display:flex;flex-direction:column}
-  .e-hero .in > .lp-ed canvas{flex:1;height:auto;min-height:170px}
+/* hero with interactive hanging lanyard & typewriter headline */
+:root,[data-palette="emerald"]{--lan-strap-a:#0a523e;--lan-strap-b:#127559}
+:root[data-palette="mono"]{--lan-strap-a:#1a1a1f;--lan-strap-b:#2c2c33}
+.e-hero{padding:0 0 3.6rem;overflow:clip}
+.hero-grid{display:grid;gap:1.5rem;align-items:center}
+.hero-copy{padding-top:clamp(2.4rem,5vw,4rem)}
+.e-hero h1{margin-top:1rem;max-width:14.5ch;font-size:clamp(2.45rem,5.2vw,4.35rem);line-height:1.03;color:var(--d-head)}
+.tw-wrap{display:inline-flex;align-items:baseline;white-space:nowrap}
+.tw-word{font-style:italic;color:var(--sig-d)}
+.tw-caret{display:inline-block;width:3px;height:.82em;margin-left:.1em;border-radius:2px;background:var(--sig-d);transform:translateY(.06em);animation:tw-blink 1s steps(1,end) infinite}
+@keyframes tw-blink{50%{opacity:0}}
+.e-hero .sub{margin-top:1.35rem;max-width:34rem;font-size:1.08rem}
+.e-hero .big{margin-top:2.2rem}
+
+.e-hero .in{position:relative;z-index:2}
+.lan-gl-full{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:6;pointer-events:none}
+.hero-lanyard{position:relative;display:flex;justify-content:center;align-items:flex-start;min-height:510px;user-select:none;-webkit-user-select:none}
+.lan-stage{position:relative;width:100%;max-width:440px;height:510px;pointer-events:none}
+.lan-sr-btn{position:absolute;left:50%;top:50%;width:220px;height:300px;transform:translate(-50%,-48%);opacity:0;pointer-events:none;border:0;background:none}
+.lan-sr-btn:focus-visible{opacity:1;outline:2px solid var(--sig-d);border-radius:16px}
+.lan-hint{position:absolute;left:50%;bottom:6px;transform:translateX(-50%);display:inline-flex;align-items:center;gap:.45rem;padding:.32rem .78rem;border-radius:999px;background:color-mix(in srgb,var(--d-head) 7%,transparent);border:1px solid var(--d-line);font:500 .7rem/1 ui-monospace,"SF Mono",Menlo,Consolas,monospace;letter-spacing:.05em;text-transform:uppercase;color:var(--d-dim);white-space:nowrap;pointer-events:none}
+.lan-hint i{font-style:normal;color:var(--sig-d)}
+
+@media (min-width:700px){
+  .hero-grid{grid-template-columns:minmax(0,1.12fr) minmax(300px,.88fr);gap:1.5rem;align-items:start}
+  .hero-copy{padding-top:clamp(2.6rem,5.5vw,4.6rem);padding-bottom:1rem}
+  .hero-lanyard{min-height:530px}
+  .lan-stage{height:530px}
 }
+@media (max-width:699px){
+  .hero-grid{gap:.8rem}
+  .hero-lanyard{order:-1;min-height:460px;margin-top:0}
+  .hero-copy{padding-top:.4rem}
+  .lan-stage{height:460px}
+}
+@media (prefers-reduced-motion:reduce){.tw-caret{animation:none;opacity:0}}
 
 /* experience: its own dark band, a timeline whose line fills as you scroll */
 .e-xp{padding:5.5rem 0;background-image:radial-gradient(45% 55% at 100% 0%,color-mix(in srgb,var(--sig-d) 12%,transparent),transparent 70%)}
